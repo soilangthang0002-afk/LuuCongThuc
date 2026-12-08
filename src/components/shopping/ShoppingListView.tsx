@@ -258,19 +258,19 @@ export function ShoppingListView({
 
       {/* Create / Switch Shopping Lists */}
       <div className="bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] rounded-2xl p-4 space-y-3">
-        <form onSubmit={handleCreateListSubmit} className="flex gap-2">
+        <form onSubmit={handleCreateListSubmit} className="flex flex-wrap sm:flex-nowrap gap-2">
           <input
             type="text"
             value={newListName}
             onChange={(e) => setNewListName(e.target.value)}
             placeholder="Tên danh sách mới (VD: Đi chợ cuối tuần)..."
-            className="flex-1 min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-sm focus:outline-none focus:border-[#2F5D50]"
+            className="flex-1 min-w-0 w-full min-h-[44px] px-3.5 py-2 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-sm focus:outline-none focus:border-[#2F5D50]"
           />
           <button
             type="submit"
-            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#2F5D50] dark:bg-[#4E9A84] text-white dark:text-[#121413] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#2F5D50] dark:bg-[#4E9A84] text-white dark:text-[#121413] text-xs font-medium inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0"
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 shrink-0" />
             <span>Tạo danh sách</span>
           </button>
         </form>
@@ -280,27 +280,26 @@ export function ShoppingListView({
             {lists.map((list) => {
               const isSelected = activeList?.id === list.id;
               return (
-                <div key={list.id} className="flex items-center gap-1">
+                <div key={list.id} className="flex items-center gap-1 max-w-full">
                   {renamingListId === list.id ? (
-                    <div className="flex items-center gap-1">
+                    <div className="flex flex-wrap items-center gap-1.5 w-full max-w-full">
                       <input
                         type="text"
                         value={renameValue}
                         onChange={(e) => setRenameValue(e.target.value)}
-                        className="min-h-[36px] px-2.5 py-1 rounded-lg border border-[#2F5D50] text-xs bg-white dark:bg-[#121413]"
-                        autoFocus
+                        className="flex-1 min-w-0 max-w-full min-h-[36px] px-2.5 py-1 rounded-lg border border-[#2F5D50] text-xs bg-white dark:bg-[#121413]"
                       />
                       <button
                         type="button"
                         onClick={() => void handleRenameSubmit(list.id)}
-                        className="min-h-[36px] px-2.5 rounded-lg bg-[#2F5D50] text-white text-xs"
+                        className="min-h-[36px] px-2.5 rounded-lg bg-[#2F5D50] text-white text-xs shrink-0"
                       >
                         Lưu
                       </button>
                       <button
                         type="button"
                         onClick={() => setRenamingListId(null)}
-                        className="min-h-[36px] px-2 rounded-lg border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs"
+                        className="min-h-[36px] px-2 rounded-lg border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs shrink-0"
                       >
                         Hủy
                       </button>
@@ -309,7 +308,7 @@ export function ShoppingListView({
                     <button
                       type="button"
                       onClick={() => onSelectList(list.id)}
-                      className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap ${
+                      className={`min-h-[38px] max-w-full px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors truncate ${
                         isSelected
                           ? 'bg-[#2F5D50] text-white dark:bg-[#4E9A84] dark:text-[#121413]'
                           : 'bg-[#F3F2EE] dark:bg-[#232725] text-[#5C615E] dark:text-[#A4A9A5]'
@@ -378,7 +377,7 @@ export function ShoppingListView({
 
           {/* Filter & Grouping Controls */}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {[
                 { id: 'all' as ShoppingFilterMode, label: `Tất cả (${activeItems.length})` },
                 { id: 'remaining' as ShoppingFilterMode, label: `Chưa mua (${remainingCount})` },

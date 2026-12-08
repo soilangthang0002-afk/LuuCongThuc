@@ -544,7 +544,7 @@ export function AiAssistantModal({
       aria-modal="true"
       aria-labelledby="ai-assistant-title"
     >
-      <div className="w-full sm:max-w-3xl bg-white dark:bg-[#1A1D1B] rounded-t-3xl sm:rounded-2xl border border-[#E6E4DD] dark:border-[#2A2F2C] shadow-xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div className="w-full sm:max-w-3xl bg-white dark:bg-[#1A1D1B] rounded-t-3xl sm:rounded-2xl border border-[#E6E4DD] dark:border-[#2A2F2C] shadow-xl max-h-[92vh] supports-[height:100dvh]:max-h-[92dvh] flex flex-col overflow-hidden overscroll-contain">
         {/* Header */}
         <div className="px-5 py-4 border-b border-[#E6E4DD] dark:border-[#2A2F2C] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">

@@ -193,9 +193,13 @@ export function ImportRecipeModal({
     if (open && !wasOpen) {
       setMode(initialMode);
       setConfirmClosePrompt(false);
-      if (initialMode === 'url') {
+      if (
+        initialMode === 'url' &&
+        typeof window !== 'undefined' &&
+        window.matchMedia('(hover: hover) and (pointer: fine)').matches
+      ) {
         requestAnimationFrame(() => {
-          urlInputRef.current?.focus();
+          urlInputRef.current?.focus({ preventScroll: true });
         });
       }
     } else if (!open && wasOpen) {
@@ -275,7 +279,7 @@ export function ImportRecipeModal({
       setErrorCode(null);
     }
     requestAnimationFrame(() => {
-      urlInputRef.current?.focus();
+      urlInputRef.current?.focus({ preventScroll: true });
     });
   };
 
@@ -302,9 +306,13 @@ export function ImportRecipeModal({
     setUrlInput('');
     setStatus('idle');
     setImportDraftId(generateId('draft_ai_review'));
-    if (mode === 'url') {
+    if (
+      mode === 'url' &&
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    ) {
       requestAnimationFrame(() => {
-        urlInputRef.current?.focus();
+        urlInputRef.current?.focus({ preventScroll: true });
       });
     }
   };
@@ -857,7 +865,7 @@ export function ImportRecipeModal({
       aria-modal="true"
       aria-labelledby="import-modal-title"
     >
-      <div className="w-full sm:max-w-2xl bg-white dark:bg-[#1A1D1B] rounded-t-3xl sm:rounded-2xl border border-[#E6E4DD] dark:border-[#2A2F2C] p-5 sm:p-6 shadow-xl max-h-[92vh] overflow-y-auto space-y-4">
+      <div className="w-full sm:max-w-2xl bg-white dark:bg-[#1A1D1B] rounded-t-3xl sm:rounded-2xl border border-[#E6E4DD] dark:border-[#2A2F2C] p-5 sm:p-6 shadow-xl max-h-[92vh] supports-[height:100dvh]:max-h-[92dvh] overflow-y-auto overflow-x-hidden overscroll-contain space-y-4">
         {/* Header */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">

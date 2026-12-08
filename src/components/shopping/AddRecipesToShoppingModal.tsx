@@ -113,7 +113,7 @@ export function AddRecipesToShoppingModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[88vh] flex flex-col bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] rounded-2xl shadow-xl overflow-hidden"
+        className="w-full max-w-2xl max-h-[88vh] supports-[height:100dvh]:max-h-[88dvh] flex flex-col bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] rounded-2xl shadow-xl overflow-hidden overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="p-4 sm:p-5 border-b border-[#E6E4DD] dark:border-[#2A2F2C] flex items-start justify-between gap-3">

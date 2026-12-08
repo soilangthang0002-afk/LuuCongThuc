@@ -579,7 +579,7 @@ export function RecipeDetailView({
                     <Minus className="w-4 h-4" />
                   </button>
 
-                  <div className="flex-1 min-w-[110px] flex items-center gap-1.5">
+                  <div className="flex-1 min-w-[110px] max-w-full flex items-center gap-1.5">
                     <input
                       type="text"
                       inputMode="decimal"
@@ -590,7 +590,7 @@ export function RecipeDetailView({
                       }
                       value={yieldInputText}
                       onChange={(e) => handleYieldTextChange(e.target.value)}
-                      className={`w-full min-h-[44px] px-3 py-2 rounded-xl bg-white dark:bg-[#1A1D1B] border text-sm font-semibold text-center tabular-nums focus:outline-none ${
+                      className={`w-full min-w-0 min-h-[44px] px-3 py-2 rounded-xl bg-white dark:bg-[#1A1D1B] border text-sm font-semibold text-center tabular-nums focus:outline-none ${
                         yieldInputError
                           ? 'border-red-500 text-red-700 dark:text-red-300'
                           : 'border-[#E6E4DD] dark:border-[#2A2F2C] focus:border-[#2F5D50]'
@@ -602,7 +602,7 @@ export function RecipeDetailView({
                         aria-label="Đơn vị sản lượng"
                         value={targetYieldUnit}
                         onChange={(e) => handleYieldUnitChange(e.target.value)}
-                        className="min-h-[44px] px-2.5 py-2 rounded-xl bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs font-medium focus:outline-none focus:border-[#2F5D50]"
+                        className="min-w-0 max-w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs font-medium focus:outline-none focus:border-[#2F5D50]"
                       >
                         {compatibleYieldUnits.map((u) => (
                           <option key={u} value={u}>

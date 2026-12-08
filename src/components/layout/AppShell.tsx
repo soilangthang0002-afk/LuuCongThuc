@@ -133,23 +133,24 @@ export function AppShell({
             Sổ Công Thức
           </button>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <PWAInstallButton compact />
             {isOffline && (
               <span
                 className="inline-flex items-center gap-1 text-xs text-[#5C615E] dark:text-[#A4A9A5] whitespace-nowrap"
                 title="Đang sử dụng ngoại tuyến"
+                aria-label="Đang sử dụng ngoại tuyến"
               >
-                <WifiOff className="w-3.5 h-3.5" />
-                <span>Offline</span>
+                <WifiOff className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden sm:inline">Offline</span>
               </span>
             )}
             <button
               type="button"
               onClick={onCreateRecipe}
-              className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#2F5D50] dark:bg-[#4E9A84] text-white dark:text-[#121413] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
+              className="min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl bg-[#2F5D50] dark:bg-[#4E9A84] text-white dark:text-[#121413] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
             >
-              <Plus className="w-3.5 h-3.5" />
+              <Plus className="w-3.5 h-3.5 shrink-0" />
               <span>Thêm mới</span>
             </button>
           </div>

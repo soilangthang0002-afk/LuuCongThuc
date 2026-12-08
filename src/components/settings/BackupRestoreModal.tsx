@@ -97,7 +97,7 @@ export function BackupRestoreModal({
       onClick={() => !isRestoring && onClose()}
     >
       <div
-        className="w-full max-w-2xl max-h-[90vh] flex flex-col bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] rounded-2xl shadow-xl overflow-hidden"
+        className="w-full max-w-2xl max-h-[90vh] supports-[height:100dvh]:max-h-[90dvh] flex flex-col bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] rounded-2xl shadow-xl overflow-hidden overscroll-contain"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

@@ -766,7 +766,7 @@ export function RecipeForm({
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setAiModalOpen(true)}
@@ -1234,7 +1234,7 @@ export function RecipeForm({
             value={newGroupName}
             onChange={(e) => setNewGroupName(e.target.value)}
             placeholder="Tên nhóm mới (VD: Phần nước dùng, Phần sốt)..."
-            className="flex-1 min-w-[200px] min-h-[40px] px-3 py-1.5 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs focus:outline-none focus:border-[#2F5D50]"
+            className="flex-1 min-w-0 basis-full sm:basis-auto sm:min-w-[200px] min-h-[40px] px-3 py-1.5 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs focus:outline-none focus:border-[#2F5D50]"
           />
           <button
             type="button"
@@ -1547,7 +1547,7 @@ export function RecipeForm({
                     className="w-full min-h-[40px] px-3 py-1.5 rounded-lg bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs tabular-nums focus:outline-none focus:border-[#2F5D50]"
                   />
 
-                  <div className="flex gap-1.5">
+                  <div className="flex gap-1.5 min-w-0">
                     <input
                       type="number"
                       value={step.temperature ?? ''}
@@ -1560,7 +1560,7 @@ export function RecipeForm({
                         });
                       }}
                       placeholder="Nhiệt độ"
-                      className="flex-1 min-h-[40px] px-3 py-1.5 rounded-lg bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs tabular-nums focus:outline-none focus:border-[#2F5D50]"
+                      className="flex-1 min-w-0 min-h-[40px] px-3 py-1.5 rounded-lg bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs tabular-nums focus:outline-none focus:border-[#2F5D50]"
                     />
                     <select
                       value={step.temperatureUnit}
@@ -1569,7 +1569,7 @@ export function RecipeForm({
                           temperatureUnit: e.target.value as 'C' | 'F',
                         })
                       }
-                      className="min-h-[40px] px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs"
+                      className="shrink-0 min-h-[40px] px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs"
                     >
                       <option value="C">°C</option>
                       <option value="F">°F</option>

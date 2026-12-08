@@ -7,10 +7,14 @@
     --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
   html, body {
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
-    overflow-x: clip;
   }
 
   h1, h2, .font-display {
@@ -27,21 +31,31 @@
   padding-top: env(safe-area-inset-top);
 }
 
-/* Prevent iOS Safari / WebView auto-zoom when focusing form fields (< 16px) without altering desktop layout */
+/* Prevent iOS Safari / WebView auto-zoom when focusing form fields (< 16px) and prevent intrinsic 20ch flex overflow without altering desktop layout */
 @media screen and (max-width: 767px) {
   input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]),
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):focus,
   textarea,
-  select {
+  textarea:focus,
+  select,
+  select:focus {
     font-size: 16px;
+    max-width: 100%;
+    min-width: 0;
   }
 }
 
 @supports (-webkit-touch-callout: none) {
   @media (hover: none) and (pointer: coarse) {
     input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]),
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="hidden"]):focus,
     textarea,
-    select {
+    textarea:focus,
+    select,
+    select:focus {
       font-size: 16px;
+      max-width: 100%;
+      min-width: 0;
     }
   }
 }

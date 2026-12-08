@@ -42,19 +42,33 @@ export function PWAInstallButton({
         onClick={() => void handleClick()}
         className={
           compact
-            ? 'min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E6E4DD] dark:border-[#2A2F2C] bg-white dark:bg-[#1A1D1B] hover:bg-[#F3F2EE] dark:hover:bg-[#232725] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors'
+            ? 'min-h-[38px] px-2.5 sm:px-3 py-1.5 rounded-xl border border-[#E6E4DD] dark:border-[#2A2F2C] bg-white dark:bg-[#1A1D1B] hover:bg-[#F3F2EE] dark:hover:bg-[#232725] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors'
             : 'min-h-[42px] px-4 py-2 rounded-xl bg-[#2F5D50] hover:bg-[#264C41] dark:bg-[#4E9A84] dark:hover:bg-[#418471] text-white dark:text-[#121413] text-xs font-medium inline-flex items-center gap-2 whitespace-nowrap transition-colors'
         }
       >
         {canInstallNative ? (
           <>
             <Download className="w-3.5 h-3.5 shrink-0" />
-            <span>{compact ? 'Cài ứng dụng' : 'Cài đặt ứng dụng (PWA)'}</span>
+            {compact ? (
+              <>
+                <span className="sm:hidden">Cài app</span>
+                <span className="hidden sm:inline">Cài ứng dụng</span>
+              </>
+            ) : (
+              <span>Cài đặt ứng dụng (PWA)</span>
+            )}
           </>
         ) : (
           <>
             <Smartphone className="w-3.5 h-3.5 shrink-0" />
-            <span>{compact ? 'Thêm vào MH chính' : 'Hướng dẫn cài vào màn hình chính'}</span>
+            {compact ? (
+              <>
+                <span className="sm:hidden">Cài app</span>
+                <span className="hidden sm:inline">Thêm vào MH chính</span>
+              </>
+            ) : (
+              <span>Hướng dẫn cài vào màn hình chính</span>
+            )}
           </>
         )}
       </button>

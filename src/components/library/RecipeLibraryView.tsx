@@ -163,25 +163,25 @@ export function RecipeLibraryView({
       {/* Search + Controls */}
       <div className="space-y-3 bg-white dark:bg-[#1A1D1B] border border-[#E6E4DD] dark:border-[#2A2F2C] rounded-2xl p-3.5 sm:p-4">
         <div className="flex flex-col sm:flex-row gap-2.5">
-          <div className="relative flex-1">
+          <div className="relative flex-1 min-w-0">
             <Search className="w-4 h-4 text-[#5C615E] dark:text-[#A4A9A5] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => onSearchQueryChange(e.target.value)}
               placeholder="Tìm tên món, nguyên liệu (Việt/Séc), bước làm..."
-              className="w-full min-h-[44px] pl-10 pr-3 py-2 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-sm text-[#1A1C1B] dark:text-[#F2F1EC] placeholder:text-[#8A8F8C] focus:outline-none focus:border-[#2F5D50] dark:focus:border-[#4E9A84]"
+              className="w-full min-w-0 min-h-[44px] pl-10 pr-3 py-2 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-sm text-[#1A1C1B] dark:text-[#F2F1EC] placeholder:text-[#8A8F8C] focus:outline-none focus:border-[#2F5D50] dark:focus:border-[#4E9A84]"
             />
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="relative flex items-center">
+          <div className="flex items-center gap-2 min-w-0 sm:shrink-0">
+            <div className="relative flex items-center flex-1 sm:flex-initial min-w-0">
               <SlidersHorizontal className="w-3.5 h-3.5 text-[#5C615E] dark:text-[#A4A9A5] absolute left-3 pointer-events-none" />
               <select
                 value={sortBy}
                 onChange={(e) => onSortByChange(e.target.value as SortOption)}
                 aria-label="Sắp xếp công thức"
-                className="min-h-[44px] pl-8 pr-7 py-2 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs font-medium text-[#1A1C1B] dark:text-[#F2F1EC] focus:outline-none focus:border-[#2F5D50]"
+                className="w-full sm:w-auto min-w-0 max-w-full min-h-[44px] pl-8 pr-7 py-2 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs font-medium text-[#1A1C1B] dark:text-[#F2F1EC] focus:outline-none focus:border-[#2F5D50]"
               >
                 <option value="newest">Mới nhất</option>
                 <option value="oldest">Cũ nhất</option>
@@ -248,7 +248,7 @@ export function RecipeLibraryView({
               value={selectedSubCategoryId}
               onChange={(e) => onSelectSubCategoryId(e.target.value)}
               aria-label="Lọc theo danh mục phụ"
-              className="min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs text-[#1A1C1B] dark:text-[#F2F1EC] focus:outline-none focus:border-[#2F5D50]"
+              className="w-full sm:w-auto min-w-0 max-w-full min-h-[38px] px-3 py-1.5 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-xs text-[#1A1C1B] dark:text-[#F2F1EC] focus:outline-none focus:border-[#2F5D50]"
             >
               <option value="all">Tất cả danh mục phụ</option>
               {availableSubCategories.map((sub) => (

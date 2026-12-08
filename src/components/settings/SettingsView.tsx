@@ -1023,11 +1023,11 @@ export function SettingsView({
             value={newSubName}
             onChange={(e) => setNewSubName(e.target.value)}
             placeholder={`Thêm danh mục phụ cho ${MAIN_CATEGORY_LABELS[activeCatTab]}...`}
-            className="flex-1 min-h-[42px] px-3.5 py-2 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-sm focus:outline-none focus:border-[#2F5D50]"
+            className="flex-1 min-w-0 min-h-[42px] px-3.5 py-2 rounded-xl bg-[#FAFAF8] dark:bg-[#121413] border border-[#E6E4DD] dark:border-[#2A2F2C] text-sm focus:outline-none focus:border-[#2F5D50]"
           />
           <button
             type="submit"
-            className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#2F5D50] dark:bg-[#4E9A84] text-white dark:text-[#121413] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap"
+            className="min-h-[42px] px-3.5 py-2 rounded-xl bg-[#2F5D50] dark:bg-[#4E9A84] text-white dark:text-[#121413] text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Thêm</span>
@@ -1040,12 +1040,12 @@ export function SettingsView({
             return (
               <li key={sub.id} className="py-2 flex items-center justify-between gap-2">
                 {editingSubId === sub.id ? (
-                  <div className="flex items-center gap-2 flex-1">
+                  <div className="flex items-center gap-2 flex-1 min-w-0">
                     <input
                       type="text"
                       value={editingSubName}
                       onChange={(e) => setEditingSubName(e.target.value)}
-                      className="flex-1 min-h-[36px] px-2.5 py-1 rounded-lg border border-[#2F5D50] text-sm bg-[#FAFAF8] dark:bg-[#121413]"
+                      className="flex-1 min-w-0 min-h-[36px] px-2.5 py-1 rounded-lg border border-[#2F5D50] text-sm bg-[#FAFAF8] dark:bg-[#121413]"
                     />
                     <button
                       type="button"
@@ -1560,7 +1560,7 @@ export function SettingsView({
 
                   {isEditingKey ? (
                     <div className="flex flex-wrap items-center gap-2">
-                      <div className="relative flex-1 min-w-[220px]">
+                      <div className="relative flex-1 min-w-0 basis-full sm:basis-auto sm:min-w-[220px]">
                         <input
                           type={isKeyVisible ? 'text' : 'password'}
                           value={draftKey}
